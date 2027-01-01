@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B0D10">
-  <title>LOUIS MOTOR WORKS — Car care in Lahore</title>
+  <title>LOUIS MOTOR WORKS — Car Workshop in Lahore | German Cars</title>
+  <meta name="description" content="Car workshop in Lahore for diagnostics, repairs, and servicing on all cars, especially German. Open 24/7. Contact us on WhatsApp or call 0312-7198024.">
   <style>
     :root {
       --bg-dark: #0B0D10;
@@ -57,6 +58,12 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
 
     h1, h2, h3, p, ul, fieldset {
@@ -392,9 +399,45 @@
       opacity: 0.45;
     }
 
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
     .hero-content {
       position: relative;
-      max-width: 780px;
+      max-width: 680px;
+      min-width: 0;
+    }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--on-dark-line);
+      border-radius: var(--radius);
+      background-color: var(--bg-dark);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(11, 13, 16, 0.34) 0%, transparent 22%, transparent 88%, rgba(11, 13, 16, 0.24) 100%),
+        linear-gradient(180deg, rgba(11, 13, 16, 0.14) 0%, transparent 20%, transparent 78%, rgba(11, 13, 16, 0.32) 100%);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 52%;
     }
 
     .badge {
@@ -601,8 +644,25 @@
     }
 
     /* Services */
+    .services-media {
+      margin-top: 2.5rem;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--on-light-line);
+      border-bottom: 0;
+      background-color: var(--bg-dark);
+    }
+
+    .services-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 56%;
+    }
+
     .services-grid {
-      margin-top: 2.75rem;
+      margin-top: 0;
       display: grid;
       grid-template-columns: 1fr;
       gap: 1px;
@@ -756,6 +816,29 @@
       font-size: clamp(1.02rem, 1.7vw, 1.14rem);
       line-height: 1.68;
       color: var(--on-light-muted);
+    }
+
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    .about-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--on-light-line);
+      border-radius: var(--radius);
+      background-color: var(--bg-dark);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 25%;
     }
 
     .facts-panel {
@@ -947,7 +1030,7 @@
       bottom: 0;
       z-index: 50;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr;
       gap: 0.6rem;
       padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom));
       background-color: rgba(11, 13, 16, 0.96);
@@ -1086,12 +1169,16 @@
         flex-shrink: 0;
       }
 
+      .services-media {
+        aspect-ratio: 16 / 7.8;
+      }
+
       .services-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .about-layout {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
         gap: 4.5rem;
       }
 
@@ -1107,6 +1194,21 @@
 
       .contact-actions {
         justify-content: flex-end;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(2.25rem, 4.5vw, 4rem);
+      }
+
+      .hero-media {
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-media img {
+        object-position: 76% 52%;
       }
     }
 
@@ -1171,24 +1273,36 @@
         <div class="hero-slash hero-slash--secondary"></div>
       </div>
       <div class="container">
-        <div class="hero-content">
-          <div class="badge hero-anim">
-            <span class="badge-dot" aria-hidden="true"></span>
-            <span>Open 24/7</span>
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="badge hero-anim">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>Open 24/7</span>
+            </div>
+            <h1 class="hero-anim hero-anim--delay-1">German car care in Lahore, open 24/7.</h1>
+            <p class="hero-intro hero-anim hero-anim--delay-2">We help Lahore car owners get workshop support for all cars, especially German, through a direct WhatsApp chat or call, 24/7.</p>
+            <div class="hero-actions hero-anim hero-anim--delay-3">
+              <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp your car problem</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn--outline-light" href="tel:+923127198024">Call 0312-7198024</a>
+            </div>
+            <div class="hero-meta hero-anim hero-anim--delay-3">
+              <span>Lahore, Pakistan</span>
+              <span>All cars, especially German</span>
+              <span>Demo concept</span>
+            </div>
           </div>
-          <h1 class="hero-anim hero-anim--delay-1">LOUIS MOTOR WORKS: Car care in Lahore, German cars our focus</h1>
-          <p class="hero-intro hero-anim hero-anim--delay-2">We help Lahore car owners get workshop support for all cars, especially German, through a direct WhatsApp chat or call, 24/7.</p>
-          <div class="hero-actions hero-anim hero-anim--delay-3">
-            <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp your car problem</span>
-              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            <a class="btn btn--outline-light" href="tel:+923127198024">Call 0312-7198024</a>
-          </div>
-          <div class="hero-meta hero-anim hero-anim--delay-3">
-            <span>Lahore, Pakistan</span>
-            <span>All cars, especially German</span>
-            <span>Demo concept</span>
+
+          <div class="hero-media hero-anim hero-anim--delay-2">
+            <img
+              src="hero.jpeg"
+              alt="Technician using a tablet to inspect the open engine bay of a dark grey BMW sedan in a dimly lit workshop for German car care"
+              width="2688"
+              height="1512"
+              fetchpriority="high"
+            >
           </div>
         </div>
       </div>
@@ -1276,6 +1390,17 @@
           <h2 class="section-title" id="services-heading">Focused workshop support</h2>
         </div>
 
+        <div class="services-media reveal-target">
+          <img
+            src="service.jpeg"
+            alt="Gloved technician holding a diagnostic tablet showing live waveforms connected to an Audi engine bay for German car care"
+            width="2688"
+            height="1512"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
         <div class="services-grid">
           <article class="service-card reveal-target">
             <div class="service-glyph" aria-hidden="true">
@@ -1323,26 +1448,39 @@
             </div>
           </div>
 
-          <div class="facts-panel reveal-target" aria-label="Workshop summary">
-            <div class="fact-row">
-              <span class="fact-term">Workshop</span>
-              <span class="fact-value">LOUIS MOTOR WORKS</span>
+          <div class="about-side">
+            <div class="about-media reveal-target">
+              <img
+                src="about.jpeg"
+                alt="Two technicians inspecting the undercarriage and front brake area of a car raised on a workshop lift"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <div class="fact-row">
-              <span class="fact-term">City</span>
-              <span class="fact-value">Lahore, Pakistan</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-term">Cars we serve</span>
-              <span class="fact-value">All cars, especially German</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-term">Opening hours</span>
-              <span class="fact-value">24/7</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-term">Status</span>
-              <span class="fact-value">Demo concept</span>
+
+            <div class="facts-panel reveal-target" aria-label="Workshop summary">
+              <div class="fact-row">
+                <span class="fact-term">Workshop</span>
+                <span class="fact-value">LOUIS MOTOR WORKS</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-term">City</span>
+                <span class="fact-value">Lahore, Pakistan</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-term">Cars we serve</span>
+                <span class="fact-value">All cars, especially German</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-term">Opening hours</span>
+                <span class="fact-value">24/7</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-term">Status</span>
+                <span class="fact-value">Demo concept</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1418,8 +1556,10 @@
   </footer>
 
   <div class="mobile-bar" role="region" aria-label="Quick contact actions">
-    <a class="btn btn--outline-light" href="tel:+923127198024">Call 0312-7198024</a>
-    <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
+      <span>WhatsApp your car problem</span>
+      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+    </a>
   </div>
 
   <script>
