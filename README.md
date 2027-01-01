@@ -41,3 +41,9 @@ This project was built two ways, kept side by side to compare:
 
 - Live site: https://stellar-cascaron-9e6e1c.netlify.app
 - GitHub: https://github.com/louisahmar02
+
+- GitHub Pages (Antigravity version at repo root): https://louisahmar02.github.io/louis-motor-works/
+
+## New images
+
+Six new images — `night.jpeg`, `brakes.jpeg`, `engine.jpeg`, `detailing.jpeg`, `interior.jpeg` and `tools.jpeg` — are now in both the `antigravity/` and `claude/` folders.
