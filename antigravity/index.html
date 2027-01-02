@@ -6,30 +6,29 @@
   <meta name="theme-color" content="#0B0D10">
   <title>LOUIS MOTOR WORKS — Car Workshop in Lahore | German Cars</title>
   <meta name="description" content="Car workshop in Lahore for diagnostics, repairs, and servicing on all cars, especially German. Open 24/7. Contact us on WhatsApp or call 0312-7198024.">
+  <link rel="preload" as="image" href="hero.jpeg" fetchpriority="high">
   <style>
     :root {
-      --bg-dark: #0B0D10;
-      --bg-light: #F5F6F7;
+      --bg: #0B0D10;
+      --bg-deep: #07090C;
+      --bg-elevated: #0F141D;
+      --glass: rgba(13, 18, 28, 0.62);
+      --glass-strong: rgba(10, 14, 22, 0.82);
       --accent: #1A5FD0;
-      --text-dark: #17191D;
-      --text-light: #F5F6F7;
-      --btn-label: #FFFFFF;
-
-      --on-dark-muted: rgba(245, 246, 247, 0.72);
-      --on-dark-subtle: rgba(245, 246, 247, 0.56);
-      --on-dark-line: rgba(245, 246, 247, 0.16);
-      --on-dark-line-strong: rgba(245, 246, 247, 0.34);
-      --on-dark-surface: rgba(245, 246, 247, 0.045);
-
-      --on-light-muted: rgba(23, 25, 29, 0.72);
-      --on-light-subtle: rgba(23, 25, 29, 0.58);
-      --on-light-line: rgba(23, 25, 29, 0.14);
-      --on-light-line-strong: rgba(23, 25, 29, 0.32);
-      --on-light-surface: rgba(23, 25, 29, 0.035);
-
+      --accent-hover: #256EE6;
+      --accent-bright: #5B9BFF;
+      --accent-glow: rgba(26, 95, 208, 0.45);
+      --accent-soft: rgba(26, 95, 208, 0.14);
+      --line: rgba(130, 175, 255, 0.16);
+      --line-strong: rgba(91, 155, 255, 0.36);
+      --text: #F5F8FD;
+      --text-muted: rgba(226, 234, 246, 0.78);
+      --text-subtle: rgba(188, 204, 228, 0.6);
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --container-max: 1180px;
-      --radius: 2px;
+      --container-max: 1220px;
+      --radius-sm: 6px;
+      --radius: 14px;
+      --radius-lg: 20px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -42,6 +41,8 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      background-color: var(--bg);
     }
 
     body {
@@ -49,10 +50,13 @@
       font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.6;
-      color: var(--text-dark);
-      background-color: var(--bg-dark);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 15% 18%, rgba(26, 95, 208, 0.11), transparent 62%),
+        radial-gradient(ellipse 55% 40% at 88% 48%, rgba(26, 95, 208, 0.08), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 88%, rgba(26, 95, 208, 0.09), transparent 65%);
       overflow-x: clip;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
     }
 
     a {
@@ -73,73 +77,110 @@
 
     fieldset {
       border: 0;
+      min-width: 0;
     }
 
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #1A5FD0 0%, #5B9BFF 60%, #86B8FF 100%);
+      box-shadow: 0 0 12px rgba(91, 155, 255, 0.85), 0 0 4px rgba(26, 95, 208, 0.9);
+      will-change: transform;
+    }
+
+    /* Shared layout */
     .container {
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
-      padding-inline: 1.25rem;
+      padding-inline: 1.15rem;
     }
 
     .section {
       position: relative;
-      padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
-      scroll-margin-top: 5.5rem;
+      padding-block: clamp(4.25rem, 8vw, 7rem);
+      scroll-margin-top: 4.5rem;
+      overflow: clip;
     }
 
-    .section--light {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-    }
-
-    .section--dark {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-    }
-
-    .section-divider {
-      border-top: 1px solid var(--on-light-line);
-    }
-
-    .kicker {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--on-light-subtle);
-      margin-bottom: 1rem;
+      color: var(--accent-bright);
+      margin-bottom: 0.95rem;
     }
 
-    .kicker::before {
+    .eyebrow::before {
       content: "";
-      width: 1.5rem;
+      width: 1.6rem;
       height: 1px;
-      background-color: currentColor;
-      opacity: 0.7;
-    }
-
-    .section--dark .kicker {
-      color: var(--on-dark-subtle);
+      background: linear-gradient(90deg, var(--accent-bright), rgba(91, 155, 255, 0.15));
+      box-shadow: 0 0 8px rgba(91, 155, 255, 0.6);
     }
 
     .section-title {
-      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
-      font-weight: 700;
-      line-height: 1.06;
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.07;
       letter-spacing: -0.032em;
-      max-width: 18ch;
+      color: #FFFFFF;
+      text-wrap: balance;
+      max-width: 19ch;
     }
 
     .section-lead {
       margin-top: 1rem;
-      max-width: 56ch;
-      font-size: clamp(1rem, 1.5vw, 1.1rem);
-      line-height: 1.6;
-      color: var(--on-light-muted);
+      max-width: 58ch;
+      font-size: clamp(0.98rem, 1.45vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 18px 50px -24px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.025) inset,
+        0 0 42px -22px var(--accent-glow);
+    }
+
+    /* Full-bleed blended media layer utility */
+    .bg-layer {
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 650ms var(--ease), filter 500ms var(--ease);
     }
 
     /* Buttons */
@@ -152,112 +193,126 @@
       min-height: 52px;
       padding: 0.85rem 1.5rem;
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       letter-spacing: 0.01em;
       line-height: 1.2;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       text-align: center;
-      transition: transform 180ms var(--ease), filter 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease);
+      white-space: nowrap;
+      transition: transform 220ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
     }
 
     .btn:active {
-      transform: scale(0.985);
+      transform: translateY(0) scale(0.98);
     }
 
     .btn:focus-visible {
-      outline: 2px solid currentColor;
+      outline: 2px solid var(--accent-bright);
       outline-offset: 3px;
     }
 
-    .btn--primary {
-      background-color: var(--accent);
-      color: var(--btn-label);
-      border-color: var(--accent);
-    }
-
-    .btn--primary:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .btn--primary:active {
-      filter: brightness(0.96);
-      transform: translateY(0) scale(0.985);
-    }
-
-    .btn--outline-light {
-      background-color: transparent;
-      color: var(--text-light);
-      border-color: var(--on-dark-line-strong);
-    }
-
-    .btn--outline-light:hover {
-      background-color: rgba(245, 246, 247, 0.08);
-      border-color: var(--text-light);
-      transform: translateY(-1px);
-    }
-
-    .btn--outline-light:active {
-      transform: translateY(0) scale(0.985);
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .btn-arrow {
       display: inline-block;
-      transition: transform 180ms var(--ease);
-      font-weight: 400;
+      transition: transform 220ms var(--ease);
+      font-weight: 500;
     }
 
     .btn:hover .btn-arrow {
       transform: translateX(3px);
     }
 
-    /* Header */
+    .btn--primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #2470EC 100%);
+      color: #FFFFFF;
+      border-color: rgba(120, 175, 255, 0.45);
+      box-shadow:
+        0 10px 30px -10px rgba(26, 95, 208, 0.78),
+        0 0 24px -10px rgba(91, 155, 255, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.22) inset;
+    }
+
+    .btn--primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover) 0%, #3480FF 100%);
+      border-color: rgba(160, 202, 255, 0.72);
+      box-shadow:
+        0 14px 36px -10px rgba(26, 95, 208, 0.92),
+        0 0 32px -8px rgba(91, 155, 255, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.3) inset;
+      transform: translateY(-2px);
+    }
+
+    .btn--ghost {
+      background: rgba(15, 20, 30, 0.55);
+      color: #FFFFFF;
+      border-color: var(--line-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(26, 95, 208, 0.16);
+      border-color: rgba(130, 180, 255, 0.65);
+      box-shadow: 0 0 24px -10px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Sticky glass header */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: rgba(11, 13, 16, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--on-dark-line);
-      color: var(--text-light);
+      z-index: 60;
+      background: rgba(9, 12, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(130, 175, 255, 0.14);
+      box-shadow: 0 12px 32px -24px rgba(26, 95, 208, 0.45);
     }
 
     .header-inner {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-      padding-block: 0.7rem 0.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 62px;
+      padding-block: 0.45rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--text-light);
+      color: #FFFFFF;
       white-space: nowrap;
-      padding-block: 0.35rem;
+      flex-shrink: 0;
     }
 
     .brand:focus-visible {
-      outline: 2px solid var(--text-light);
+      outline: 2px solid var(--accent-bright);
       outline-offset: 4px;
+      border-radius: 3px;
     }
 
     .brand-mark {
       position: relative;
       display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid var(--text-light);
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid rgba(91, 155, 255, 0.85);
+      border-radius: 4px;
+      box-shadow: 0 0 14px -2px rgba(26, 95, 208, 0.75);
       flex-shrink: 0;
     }
 
@@ -265,27 +320,27 @@
       content: "";
       position: absolute;
       inset: 3px;
-      background: linear-gradient(135deg, var(--text-light) 0%, var(--text-light) 48%, transparent 48%);
+      border-radius: 1px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #5B9BFF 48%, transparent 48%);
     }
 
     .site-nav {
-      display: flex;
+      display: none;
       align-items: center;
-      gap: 1.35rem;
-      width: 100%;
+      gap: 1.6rem;
     }
 
     .nav-link {
       position: relative;
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      min-height: 40px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--on-dark-muted);
-      transition: color 180ms var(--ease);
+      color: var(--text-muted);
+      transition: color 200ms var(--ease);
     }
 
     .nav-link::after {
@@ -293,17 +348,19 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 8px;
-      height: 1px;
-      background-color: var(--text-light);
+      bottom: 6px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      box-shadow: 0 0 10px rgba(91, 155, 255, 0.8);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 220ms var(--ease);
+      transition: transform 240ms var(--ease);
     }
 
     .nav-link:hover,
     .nav-link:focus-visible {
-      color: var(--text-light);
+      color: #FFFFFF;
+      outline: none;
     }
 
     .nav-link:hover::after,
@@ -311,182 +368,137 @@
       transform: scaleX(1);
     }
 
-    .nav-link:focus-visible {
-      outline: none;
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      background: rgba(26, 95, 208, 0.24);
+      border: 1px solid rgba(91, 155, 255, 0.45);
+      border-radius: 999px;
+      box-shadow: 0 0 18px -6px rgba(26, 95, 208, 0.7);
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+      white-space: nowrap;
     }
 
-    /* Hero */
+    .header-cta:hover {
+      background: rgba(26, 95, 208, 0.42);
+      border-color: rgba(145, 192, 255, 0.78);
+      transform: translateY(-1px);
+    }
+
+    .header-cta:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .header-cta svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Hero section — mobile (<600px) keeps heading strictly below the blended photo */
     .hero {
       position: relative;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      padding-block: clamp(3.5rem, 9vw, 6.75rem) clamp(4.25rem, 9vw, 7.5rem);
-      overflow: hidden;
-      isolation: isolate;
+      background-color: var(--bg);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
     }
 
-    .hero-visual {
+    .hero-bg {
+      position: relative;
+      width: 100%;
+      height: clamp(235px, 60vw, 330px);
+      background-color: var(--bg);
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    }
+
+    .hero-bg img {
+      object-position: 64% 48%;
+      filter: brightness(0.95) contrast(1.06) saturate(1.08);
+    }
+
+    .hero-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
-    }
-
-    .hero-grid-plane {
-      position: absolute;
-      inset: -20% -15% -20% 20%;
-      background-image:
-        linear-gradient(to right, rgba(245, 246, 247, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 246, 247, 0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 72% 72% at 75% 48%, rgba(255, 255, 255, 0.85) 0%, transparent 72%);
-      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 75% 48%, rgba(255, 255, 255, 0.85) 0%, transparent 72%);
-    }
-
-    .hero-sheen {
-      position: absolute;
-      top: -18%;
-      right: -24%;
-      width: min(82vw, 720px);
-      height: min(82vw, 720px);
-      border-radius: 50%;
+      z-index: 1;
       background:
-        radial-gradient(circle at 38% 36%, rgba(245, 246, 247, 0.12) 0%, rgba(245, 246, 247, 0.03) 34%, transparent 66%);
+        linear-gradient(180deg, rgba(11, 13, 16, 0.34) 0%, rgba(11, 20, 42, 0.14) 38%, rgba(11, 13, 16, 0.76) 78%, var(--bg) 100%),
+        radial-gradient(ellipse 68% 58% at 72% 40%, rgba(26, 95, 208, 0.18), transparent 68%);
     }
 
-    .hero-ring {
-      position: absolute;
-      right: -18%;
-      top: 50%;
-      width: min(76vw, 560px);
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      border: 1px solid rgba(245, 246, 247, 0.11);
-      transform: translateY(-50%);
-    }
-
-    .hero-ring::before {
-      content: "";
-      position: absolute;
-      inset: 14%;
-      border-radius: 50%;
-      border: 1px solid rgba(245, 246, 247, 0.08);
-    }
-
-    .hero-ring::after {
-      content: "";
-      position: absolute;
-      inset: 31%;
-      border-radius: 50%;
-      border: 1px dashed rgba(245, 246, 247, 0.12);
-    }
-
-    .hero-slash {
-      position: absolute;
-      right: 4%;
-      bottom: -14%;
-      width: min(70vw, 480px);
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(245, 246, 247, 0.28) 50%, transparent 100%);
-      transform: rotate(-28deg);
-      transform-origin: center;
-    }
-
-    .hero-slash--secondary {
-      bottom: 8%;
-      right: -8%;
-      opacity: 0.45;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      padding-top: 0.75rem;
+      padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
     }
 
     .hero-content {
-      position: relative;
-      max-width: 680px;
-      min-width: 0;
+      max-width: 670px;
     }
 
-    .hero-media {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid var(--on-dark-line);
-      border-radius: var(--radius);
-      background-color: var(--bg-dark);
-    }
-
-    .hero-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(11, 13, 16, 0.34) 0%, transparent 22%, transparent 88%, rgba(11, 13, 16, 0.24) 100%),
-        linear-gradient(180deg, rgba(11, 13, 16, 0.14) 0%, transparent 20%, transparent 78%, rgba(11, 13, 16, 0.32) 100%);
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% 52%;
-    }
-
-    .badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.42rem 0.85rem;
-      margin-bottom: 1.75rem;
-      border: 1px solid var(--on-dark-line-strong);
+      padding: 0.4rem 0.9rem;
+      margin-bottom: 1.35rem;
       border-radius: 999px;
-      background-color: var(--on-dark-surface);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      background: rgba(13, 22, 39, 0.72);
+      border: 1px solid rgba(91, 155, 255, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 24px -8px rgba(26, 95, 208, 0.75);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--text-light);
+      color: #DCE9FF;
     }
 
-    .badge-dot {
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--text-light);
-      box-shadow: 0 0 0 0 rgba(245, 246, 247, 0.55);
-      animation: status-pulse 2.6s ease-out infinite;
+      background-color: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-bright);
+      animation: pulse-blue 2.6s ease-out infinite;
     }
 
     .hero h1 {
-      font-size: clamp(2.25rem, 6.2vw, 4.35rem);
-      font-weight: 700;
-      line-height: 1.03;
-      letter-spacing: -0.036em;
-      color: var(--text-light);
+      font-size: clamp(2.15rem, 6.4vw, 4.65rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+      color: #FFFFFF;
       text-wrap: balance;
+      text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
     }
 
     .hero-intro {
-      margin-top: 1.5rem;
-      max-width: 54ch;
-      font-size: clamp(1.04rem, 1.9vw, 1.24rem);
-      line-height: 1.55;
-      color: var(--on-dark-muted);
+      margin-top: 1.25rem;
+      max-width: 52ch;
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--text-muted);
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      margin-top: 2.35rem;
+      margin-top: 2rem;
     }
 
     .hero-actions .btn {
@@ -494,40 +506,71 @@
     }
 
     .hero-meta {
-      margin-top: 2.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--on-dark-line);
+      margin-top: 2.2rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(130, 175, 255, 0.18);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 2.25rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
+      gap: 0.65rem 1.85rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--on-dark-subtle);
+      color: var(--text-subtle);
     }
 
-    /* Quick Picker */
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent-bright);
+      opacity: 0.85;
+    }
+
+    /* Quick picker */
+    .picker-section {
+      padding-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
     .picker-shell {
-      margin-top: 2.5rem;
-      background-color: var(--bg-light);
-      border: 1px solid var(--on-light-line-strong);
-      border-radius: var(--radius);
-      padding: clamp(1.25rem, 3.5vw, 2.5rem);
+      margin-top: 2.25rem;
+      padding: clamp(1.25rem, 3.2vw, 2.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .picker-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 100% 0%, rgba(26, 95, 208, 0.18), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 0% 100%, rgba(26, 95, 208, 0.08), transparent 60%);
     }
 
     .picker-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 1.85rem;
     }
 
     .picker-legend {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--on-light-subtle);
+      color: var(--accent-bright);
       margin-bottom: 0.9rem;
     }
 
@@ -559,18 +602,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
       min-height: 52px;
-      padding: 0.8rem 1rem;
-      border: 1px solid var(--on-light-line-strong);
-      border-radius: var(--radius);
-      background-color: transparent;
-      color: var(--text-dark);
-      font-size: 0.94rem;
+      padding: 0.78rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(8, 12, 20, 0.55);
+      color: var(--text-muted);
+      font-size: 0.91rem;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.28;
       cursor: pointer;
-      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
     }
 
     .choice-label::after {
@@ -578,30 +621,33 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      border: 1.5px solid var(--on-light-line-strong);
+      border: 1.5px solid rgba(130, 175, 255, 0.4);
       flex-shrink: 0;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
 
     .choice-label:hover {
-      border-color: var(--text-dark);
-      background-color: var(--on-light-surface);
+      border-color: var(--line-strong);
+      color: #FFFFFF;
+      background: rgba(26, 95, 208, 0.12);
     }
 
     .choice-input:checked + .choice-label {
-      background-color: var(--text-dark);
-      border-color: var(--text-dark);
-      color: var(--text-light);
+      background: linear-gradient(135deg, rgba(26, 95, 208, 0.36) 0%, rgba(26, 95, 208, 0.18) 100%);
+      border-color: var(--accent-bright);
+      color: #FFFFFF;
+      box-shadow: 0 0 22px -8px rgba(26, 95, 208, 0.85), 0 0 0 1px rgba(91, 155, 255, 0.18) inset;
     }
 
     .choice-input:checked + .choice-label::after {
-      background-color: var(--text-light);
-      border-color: var(--text-light);
+      background-color: var(--accent-bright);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(91, 155, 255, 0.95);
     }
 
     .choice-input:focus-visible + .choice-label {
-      outline: 2px solid var(--text-dark);
-      outline-offset: 3px;
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
     }
 
     .choice-label:active {
@@ -609,376 +655,627 @@
     }
 
     .picker-footer {
-      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+      margin-top: 1.85rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--on-light-line);
+      border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     .picker-preview {
-      padding: 0.95rem 1.1rem;
-      border-left: 2px solid var(--text-dark);
-      background-color: var(--on-light-surface);
+      padding: 0.95rem 1.15rem;
+      border-left: 2px solid var(--accent-bright);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(7, 11, 18, 0.72);
     }
 
     .picker-preview-label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--on-light-subtle);
+      color: var(--accent-bright);
       margin-bottom: 0.3rem;
     }
 
     .picker-preview-text {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.5;
-      color: var(--text-dark);
+      color: #FFFFFF;
     }
 
     .picker-action {
       width: 100%;
     }
 
-    /* Services */
-    .services-media {
-      margin-top: 2.5rem;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid var(--on-light-line);
-      border-bottom: 0;
-      background-color: var(--bg-dark);
-    }
-
-    .services-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 56%;
-    }
-
+    /* Services grid — 5 blended background-image cards */
     .services-grid {
-      margin-top: 0;
+      margin-top: 2.5rem;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1px;
-      background-color: var(--on-light-line);
-      border: 1px solid var(--on-light-line);
+      gap: 1.25rem;
     }
 
     .service-card {
-      background-color: var(--bg-light);
-      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      transition: background-color 220ms var(--ease);
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      box-shadow: 0 20px 52px -28px rgba(0, 0, 0, 0.85), 0 0 36px -26px var(--accent-glow);
+      transition: transform 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease);
     }
 
     .service-card:hover {
-      background-color: rgba(23, 25, 29, 0.025);
+      transform: translateY(-6px);
+      border-color: rgba(91, 155, 255, 0.56);
+      box-shadow:
+        0 26px 60px -24px rgba(0, 0, 0, 0.92),
+        0 0 42px -14px rgba(26, 95, 208, 0.65);
     }
 
-    .service-glyph {
+    /* Mobile (<600px): dedicated clean top photo melting seamlessly into dark card content below */
+    .service-card__media {
       position: relative;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 0.75rem;
-      border: 1px solid var(--on-light-line-strong);
-      border-radius: var(--radius);
-      display: grid;
-      place-items: center;
+      width: 100%;
+      height: 195px;
+      background-color: var(--bg-elevated);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
     }
 
-    .glyph-diagnostics {
-      position: relative;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1.5px solid var(--text-dark);
+    .service-card__media img {
+      filter: brightness(0.92) contrast(1.06) saturate(1.04);
     }
 
-    .glyph-diagnostics::before,
-    .glyph-diagnostics::after {
-      content: "";
+    .service-card:hover .service-card__media img {
+      transform: scale(1.05);
+      filter: brightness(1.08) contrast(1.08) saturate(1.1);
+    }
+
+    .service-card__overlay {
       position: absolute;
-      background-color: var(--text-dark);
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11, 16, 26, 0.16) 0%, rgba(11, 16, 26, 0.35) 55%, rgba(15, 20, 29, 0.95) 100%),
+        radial-gradient(circle at 18% 12%, rgba(26, 95, 208, 0.16), transparent 60%);
     }
 
-    .glyph-diagnostics::before {
-      width: 30px;
-      height: 1.5px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .glyph-diagnostics::after {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .glyph-repair {
+    .service-card__content {
       position: relative;
-      width: 26px;
-      height: 26px;
+      z-index: 2;
+      padding: 0.35rem 1.35rem 1.5rem;
     }
 
-    .glyph-repair::before,
-    .glyph-repair::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      border: 1.5px solid var(--text-dark);
-      transform-origin: center;
-    }
-
-    .glyph-repair::before {
-      width: 24px;
-      height: 10px;
-      transform: translate(-50%, -50%) rotate(-45deg);
-    }
-
-    .glyph-repair::after {
-      width: 24px;
-      height: 10px;
-      transform: translate(-50%, -50%) rotate(45deg);
-    }
-
-    .glyph-maintenance {
+    .service-card__top {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      width: 26px;
-    }
-
-    .glyph-maintenance span {
-      display: block;
-      height: 1.5px;
-      background-color: var(--text-dark);
-    }
-
-    .glyph-maintenance span:nth-child(2) {
-      width: 72%;
-    }
-
-    .glyph-maintenance span:nth-child(3) {
-      width: 88%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
     .service-index {
       font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--accent-bright);
+    }
+
+    .service-tag {
+      padding: 0.22rem 0.6rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--on-light-subtle);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DCE9FF;
+      border-radius: 999px;
+      border: 1px solid rgba(91, 155, 255, 0.3);
+      background: rgba(11, 18, 32, 0.62);
     }
 
     .service-card h3 {
-      font-size: clamp(1.3rem, 2.4vw, 1.55rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      color: var(--text-dark);
+      font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: #FFFFFF;
     }
 
     .service-card p {
-      font-size: 0.98rem;
-      line-height: 1.62;
-      color: var(--on-light-muted);
+      margin-top: 0.65rem;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--text-muted);
     }
 
-    /* About */
+    .service-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      transition: color 200ms var(--ease), gap 200ms var(--ease);
+    }
+
+    .service-card__link:hover {
+      color: #FFFFFF;
+      gap: 0.65rem;
+    }
+
+    /* Open 24/7 night section with glowing blue edge */
+    .night-section {
+      position: relative;
+      background-color: var(--bg);
+      padding-block: 0;
+      overflow: clip;
+    }
+
+    .night-edge {
+      position: relative;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(26, 95, 208, 0.75) 20%, #6CA8FF 50%, rgba(26, 95, 208, 0.75) 80%, transparent 100%);
+      box-shadow: 0 0 26px 3px rgba(26, 95, 208, 0.78), 0 0 60px 8px rgba(26, 95, 208, 0.3);
+      z-index: 4;
+    }
+
+    .night-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .night-bg {
+      position: relative;
+      width: 100%;
+      height: clamp(235px, 60vw, 340px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 58%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 58%, transparent 100%);
+    }
+
+    .night-bg img {
+      object-position: 56% 58%;
+      filter: brightness(0.95) contrast(1.06) saturate(1.12);
+    }
+
+    .night-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, var(--bg) 0%, rgba(11, 13, 16, 0.14) 22%, rgba(11, 13, 16, 0.32) 66%, var(--bg) 100%),
+        radial-gradient(ellipse 65% 65% at 24% 48%, rgba(26, 95, 208, 0.2), transparent 65%);
+    }
+
+    .night-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 0.75rem;
+      padding-bottom: clamp(3.75rem, 8vw, 6.25rem);
+    }
+
+    .night-panel {
+      max-width: 590px;
+      padding: clamp(1.5rem, 3.2vw, 2.5rem);
+      background: rgba(9, 13, 22, 0.7);
+      border: 1px solid rgba(91, 155, 255, 0.32);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 60px -24px rgba(0, 0, 0, 0.88),
+        0 0 50px -18px rgba(26, 95, 208, 0.55),
+        0 1px 0 rgba(160, 202, 255, 0.16) inset;
+    }
+
+    .night-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .night-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .night-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 0.52rem;
+      flex-shrink: 0;
+      background-color: var(--accent-bright);
+      box-shadow: 0 0 10px rgba(91, 155, 255, 0.9);
+    }
+
+    .night-actions {
+      margin-top: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    /* About / Why Us — blended about.jpeg and tools.jpeg with zero hard edges */
     .about-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.75rem;
-      align-items: start;
+      gap: 2.5rem;
+      align-items: center;
     }
 
     .about-copy {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
-      margin-top: 1.75rem;
-      max-width: 56ch;
+      gap: 1.15rem;
+      margin-top: 1.35rem;
+      max-width: 54ch;
     }
 
     .about-copy p {
-      font-size: clamp(1.02rem, 1.7vw, 1.14rem);
+      font-size: clamp(0.98rem, 1.55vw, 1.08rem);
       line-height: 1.68;
-      color: var(--on-light-muted);
+      color: var(--text-muted);
     }
 
-    .about-side {
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      min-width: 0;
-    }
-
-    .about-media {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid var(--on-light-line);
-      border-radius: var(--radius);
-      background-color: var(--bg-dark);
-    }
-
-    .about-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 25%;
-    }
-
-    .facts-panel {
-      border-top: 1px solid var(--text-dark);
-      border-bottom: 1px solid var(--on-light-line);
-    }
-
-    .fact-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-block: 1rem;
-      border-bottom: 1px solid var(--on-light-line);
-    }
-
-    .fact-row:last-child {
-      border-bottom: 0;
-    }
-
-    .fact-term {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--on-light-subtle);
-    }
-
-    .fact-value {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      text-align: right;
-    }
-
-    /* How it works */
-    .steps-grid {
-      margin-top: 2.75rem;
+    .why-grid {
+      margin-top: 1.85rem;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 0.9rem;
     }
 
-    .step-item {
+    .why-card {
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(13, 18, 28, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
+    }
+
+    .why-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 32px -18px rgba(26, 95, 208, 0.65);
+    }
+
+    .why-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .why-card p {
+      margin-top: 0.3rem;
+      font-size: 0.89rem;
+      line-height: 1.52;
+      color: var(--text-muted);
+    }
+
+    .about-visuals {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .blended-frame {
       position: relative;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--text-dark);
-    }
-
-    .step-num {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--on-light-subtle);
-      margin-bottom: 0.95rem;
-    }
-
-    .step-item h3 {
-      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--text-dark);
-    }
-
-    .step-item p {
-      margin-top: 0.65rem;
-      font-size: 0.97rem;
-      line-height: 1.6;
-      color: var(--on-light-muted);
-      max-width: 36ch;
-    }
-
-    /* Contact */
-    .contact-section {
+      aspect-ratio: 16 / 10;
+      width: 100%;
       overflow: hidden;
-      isolation: isolate;
+      background-color: var(--bg);
+      -webkit-mask-image:
+        radial-gradient(ellipse 96% 94% at 50% 50%, #000 58%, transparent 100%);
+      mask-image:
+        radial-gradient(ellipse 96% 94% at 50% 50%, #000 58%, transparent 100%);
     }
 
-    .contact-visual {
+    .blended-frame img {
+      filter: brightness(0.76) contrast(1.08) saturate(0.92);
+    }
+
+    .blended-frame--tools img {
+      filter: brightness(0.92) contrast(1.08) saturate(1.12);
+    }
+
+    .blended-frame:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.98) contrast(1.1) saturate(1.08);
+    }
+
+    .blended-frame::after {
+      content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: -1;
       background:
-        radial-gradient(circle at 86% 24%, rgba(245, 246, 247, 0.08) 0%, transparent 48%),
-        linear-gradient(125deg, transparent 58%, rgba(245, 246, 247, 0.03) 58.1%, transparent 72%);
+        linear-gradient(180deg, var(--bg) 0%, rgba(11, 13, 16, 0.1) 18%, rgba(11, 13, 16, 0.16) 82%, var(--bg) 100%),
+        linear-gradient(90deg, var(--bg) 0%, rgba(11, 13, 16, 0.08) 14%, rgba(11, 13, 16, 0.08) 86%, var(--bg) 100%),
+        radial-gradient(circle at 50% 50%, rgba(26, 95, 208, 0.12), transparent 68%);
+    }
+
+    .blended-caption {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      text-align: center;
+      margin-top: -0.55rem;
+    }
+
+    .facts-strip {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .fact-pill {
+      padding: 1rem 1.15rem;
+      background: rgba(13, 18, 28, 0.56);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+
+    .fact-value {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* How It Works — 3 steps */
+    .steps-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .step-card {
+      position: relative;
+      padding: clamp(1.5rem, 3vw, 2.1rem);
+      transition: transform 280ms var(--ease), border-color 280ms var(--ease), box-shadow 280ms var(--ease);
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-strong);
+      box-shadow: 0 22px 52px -24px rgba(0, 0, 0, 0.86), 0 0 38px -14px rgba(26, 95, 208, 0.58);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 1.2rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(26, 95, 208, 0.45), rgba(26, 95, 208, 0.14));
+      border: 1px solid rgba(91, 155, 255, 0.5);
+      box-shadow: 0 0 24px -6px rgba(26, 95, 208, 0.8);
+    }
+
+    .step-card h3 {
+      font-size: clamp(1.2rem, 2vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+
+    .step-card p {
+      margin-top: 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+    }
+
+    /* FAQ — 4 honest questions */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .faq-item {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: var(--line-strong);
+      box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.85), 0 0 32px -18px rgba(26, 95, 208, 0.55);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: -2px;
+    }
+
+    .faq-icon {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(91, 155, 255, 0.4);
+      background: rgba(26, 95, 208, 0.14);
+      transition: transform 240ms var(--ease), background-color 240ms var(--ease);
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: var(--accent-bright);
+      transform: translate(-50%, -50%);
+      transition: transform 240ms var(--ease), opacity 240ms var(--ease);
+    }
+
+    .faq-icon::before {
+      width: 10px;
+      height: 1.5px;
+    }
+
+    .faq-icon::after {
+      width: 1.5px;
+      height: 10px;
+    }
+
+    .faq-item[open] .faq-icon {
+      background: rgba(26, 95, 208, 0.34);
+    }
+
+    .faq-item[open] .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .faq-answer {
+      padding: 0 1.35rem 1.3rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Contact section */
+    .contact-section {
+      position: relative;
+      padding-bottom: clamp(5rem, 9vw, 7.5rem);
+    }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2rem, 5vw, 3.75rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(91, 155, 255, 0.32);
+      background:
+        radial-gradient(ellipse 70% 80% at 90% 10%, rgba(26, 95, 208, 0.28), transparent 62%),
+        radial-gradient(ellipse 55% 65% at 10% 100%, rgba(26, 95, 208, 0.16), transparent 60%),
+        rgba(11, 15, 24, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 30px 70px -28px rgba(0, 0, 0, 0.92),
+        0 0 60px -24px rgba(26, 95, 208, 0.55);
     }
 
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.75rem;
+      gap: 2.25rem;
       align-items: end;
     }
 
-    .contact-phone-link {
+    .contact-phone {
       display: inline-block;
-      margin-top: 1.5rem;
-      font-size: clamp(1.9rem, 5.5vw, 3.25rem);
-      font-weight: 700;
+      margin-top: 1.25rem;
+      font-size: clamp(1.85rem, 6vw, 3.25rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
-      color: var(--text-light);
-      transition: opacity 180ms var(--ease);
+      color: #FFFFFF;
+      transition: color 200ms var(--ease), text-shadow 200ms var(--ease);
     }
 
-    .contact-phone-link:hover {
-      opacity: 0.8;
-    }
-
-    .contact-phone-link:focus-visible {
-      outline: 2px solid var(--text-light);
-      outline-offset: 6px;
+    .contact-phone:hover {
+      color: var(--accent-bright);
+      text-shadow: 0 0 28px rgba(91, 155, 255, 0.55);
     }
 
     .contact-details {
-      margin-top: 1.75rem;
+      margin-top: 1.65rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 2.5rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid var(--on-dark-line);
+      gap: 1rem 2.25rem;
     }
 
     .contact-detail-label {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--on-dark-subtle);
+      color: var(--accent-bright);
       margin-bottom: 0.2rem;
     }
 
     .contact-detail-value {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-light);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
     }
 
     .contact-actions {
@@ -993,80 +1290,94 @@
 
     /* Footer */
     .site-footer {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      border-top: 1px solid var(--on-dark-line);
-      padding-block: 1.75rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg-deep);
+      padding-block: 2.25rem calc(5.5rem + env(safe-area-inset-bottom));
     }
 
     .footer-inner {
       display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-top {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.5rem;
+      gap: 1rem 2rem;
     }
 
-    .footer-name {
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
       font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-light);
+      color: var(--text-subtle);
     }
 
-    .footer-status {
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-disclaimer {
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(130, 175, 255, 0.1);
       font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--on-dark-subtle);
+      line-height: 1.55;
+      color: var(--text-subtle);
     }
 
-    /* Fixed mobile bottom action bar */
-    .mobile-bar {
+    /* Floating WhatsApp button */
+    .fab-whatsapp {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
-      padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom));
-      background-color: rgba(11, 13, 16, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--on-dark-line);
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 54px;
+      padding: 0 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, #2B78F0 100%);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid rgba(155, 198, 255, 0.58);
+      box-shadow:
+        0 14px 36px -8px rgba(0, 0, 0, 0.85),
+        0 0 28px -4px rgba(26, 95, 208, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.25) inset;
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), filter 220ms var(--ease);
     }
 
-    .mobile-bar .btn {
-      min-height: 50px;
-      padding: 0.7rem 0.85rem;
-      font-size: 0.88rem;
-      white-space: nowrap;
+    .fab-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.08);
+      box-shadow:
+        0 18px 42px -8px rgba(0, 0, 0, 0.9),
+        0 0 38px 0 rgba(59, 130, 246, 0.88);
+    }
+
+    .fab-whatsapp:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+
+    .fab-whatsapp svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
     }
 
     /* Animations */
-    .hero-anim {
-      animation: fade-up 680ms var(--ease) both;
-    }
-
-    .hero-anim--delay-1 {
-      animation-delay: 90ms;
-    }
-
-    .hero-anim--delay-2 {
-      animation-delay: 180ms;
-    }
-
-    .hero-anim--delay-3 {
-      animation-delay: 260ms;
-    }
-
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+      transform: translateY(22px);
+      transition: opacity 720ms var(--ease), transform 720ms var(--ease);
     }
 
     .reveal.is-visible {
@@ -1074,54 +1385,64 @@
       transform: translateY(0);
     }
 
-    @keyframes fade-up {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes status-pulse {
+    @keyframes pulse-blue {
       0% {
-        box-shadow: 0 0 0 0 rgba(245, 246, 247, 0.55);
+        box-shadow: 0 0 0 0 rgba(91, 155, 255, 0.72);
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(245, 246, 247, 0);
+        box-shadow: 0 0 0 9px rgba(91, 155, 255, 0);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(245, 246, 247, 0);
+        box-shadow: 0 0 0 0 rgba(91, 155, 255, 0);
       }
     }
 
-    /* Responsive */
-    @media (min-width: 560px) {
+    /* Responsive breakpoints */
+    @media (min-width: 600px) {
       .container {
         padding-inline: 2rem;
       }
 
-      .header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding-block: 0.65rem;
+      .hero {
+        display: block;
+        min-height: min(90vh, 800px);
       }
 
-      .site-nav {
-        width: auto;
-        gap: 1.75rem;
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+      }
+
+      .hero-bg img {
+        object-position: 68% 48%;
+      }
+
+      .hero-overlay {
+        background:
+          linear-gradient(90deg, rgba(11, 13, 16, 0.94) 0%, rgba(11, 16, 28, 0.84) 36%, rgba(11, 18, 36, 0.38) 64%, rgba(11, 13, 16, 0.42) 100%),
+          linear-gradient(180deg, rgba(11, 13, 16, 0.45) 0%, transparent 24%, transparent 66%, var(--bg) 100%),
+          radial-gradient(ellipse 52% 60% at 74% 48%, rgba(26, 95, 208, 0.2), transparent 68%);
+      }
+
+      .hero-container {
+        min-height: min(90vh, 800px);
+        display: flex;
+        align-items: center;
+        padding-block: clamp(4.5rem, 9vw, 6.5rem);
       }
 
       .hero-actions,
+      .night-actions,
       .contact-actions {
         flex-direction: row;
         flex-wrap: wrap;
       }
 
       .hero-actions .btn,
+      .night-actions .btn,
       .contact-actions .btn {
         width: auto;
       }
@@ -1129,23 +1450,90 @@
       .choice-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+
+      /* Service cards become full-bleed background-image cards >= 600px */
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-card {
+        min-height: 350px;
+      }
+
+      .service-card:last-child {
+        grid-column: 1 / -1;
+        min-height: 320px;
+      }
+
+      .service-card__media {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.35) 100%);
+        mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.35) 100%);
+      }
+
+      .service-card__overlay {
+        background:
+          linear-gradient(180deg, rgba(10, 15, 26, 0.14) 0%, rgba(10, 15, 26, 0.56) 46%, rgba(10, 14, 22, 0.94) 84%, #0B0E14 100%),
+          radial-gradient(circle at 82% 16%, rgba(26, 95, 208, 0.2), transparent 55%);
+      }
+
+      .service-card__content {
+        padding: 1.75rem;
+      }
+
+      /* Night section full-bleed >= 600px */
+      .night-stage {
+        display: block;
+        min-height: clamp(500px, 60vw, 640px);
+      }
+
+      .night-bg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+      }
+
+      .night-bg img {
+        object-position: 62% 58%;
+      }
+
+      .night-overlay {
+        background:
+          linear-gradient(90deg, rgba(11, 13, 16, 0.9) 0%, rgba(11, 17, 32, 0.68) 44%, rgba(11, 13, 16, 0.18) 76%, rgba(11, 13, 16, 0.42) 100%),
+          linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 80%, var(--bg) 100%);
+      }
+
+      .night-content {
+        min-height: clamp(500px, 60vw, 640px);
+        display: flex;
+        align-items: center;
+        padding-block: clamp(4rem, 7vw, 5.5rem);
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .facts-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .site-footer {
+        padding-bottom: 2.5rem;
+      }
     }
 
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 0;
-      }
-
-      .mobile-bar {
-        display: none;
-      }
-
-      .hero-ring {
-        right: -4%;
+    @media (min-width: 820px) {
+      .site-nav {
+        display: flex;
       }
 
       .choice-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
 
       .choice-grid--services {
@@ -1165,31 +1553,23 @@
 
       .picker-action {
         width: auto;
-        min-width: 250px;
+        min-width: 245px;
         flex-shrink: 0;
-      }
-
-      .services-media {
-        aspect-ratio: 16 / 7.8;
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .about-layout {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: 4.5rem;
       }
 
       .steps-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem;
+        gap: 1.5rem;
+      }
+
+      .faq-layout {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+        gap: 3.5rem;
       }
 
       .contact-layout {
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-        gap: 4rem;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 3rem;
       }
 
       .contact-actions {
@@ -1197,18 +1577,31 @@
       }
     }
 
-    @media (min-width: 960px) {
-      .hero-layout {
+    @media (min-width: 980px) {
+      /* Editorial 2 + 3 bento grid for the 5 service cards */
+      .services-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+
+      .service-card--wide {
+        grid-column: span 3;
+        min-height: 410px;
+      }
+
+      .service-card--third {
+        grid-column: span 2;
+        min-height: 360px;
+      }
+
+      .service-card:last-child {
+        grid-column: span 2;
+        min-height: 360px;
+      }
+
+      .about-layout {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: clamp(2.25rem, 4.5vw, 4rem);
-      }
-
-      .hero-media {
-        aspect-ratio: 4 / 3;
-      }
-
-      .hero-media img {
-        object-position: 76% 52%;
+        gap: 3.75rem;
       }
     }
 
@@ -1217,8 +1610,7 @@
         scroll-behavior: auto;
       }
 
-      .hero-anim,
-      .badge-dot {
+      .status-dot {
         animation: none !important;
       }
 
@@ -1228,98 +1620,98 @@
         transition: none !important;
       }
 
-      .btn,
-      .btn-arrow,
-      .nav-link,
-      .nav-link::after,
-      .choice-label,
-      .choice-label::after,
-      .service-card,
-      .contact-phone-link {
-        transition: none !important;
-      }
-
-      .btn:hover,
-      .btn:active,
-      .btn:hover .btn-arrow,
-      .choice-label:active {
-        transform: none !important;
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky glass header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" aria-label="LOUIS MOTOR WORKS home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>LOUIS MOTOR WORKS</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#open-24-7">24/7</a>
         <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#faq">FAQ</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
+      <a class="header-cta" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.92 9.92 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.96-.2-.31a8.18 8.18 0 1 1 6.9 3.79Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.68 6.68 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.65 4.2 3.72 1.56.67 2.17.73 2.95.61.48-.07 1.46-.6 1.67-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
     </div>
   </header>
 
   <main id="top">
+    <!-- 1. Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-grid-plane"></div>
-        <div class="hero-sheen"></div>
-        <div class="hero-ring"></div>
-        <div class="hero-slash"></div>
-        <div class="hero-slash hero-slash--secondary"></div>
+      <div class="hero-bg bg-layer">
+        <img
+          src="hero.jpeg"
+          alt="Technician using a diagnostic tablet to inspect the open engine bay of a dark grey BMW sedan inside a dimly lit workshop"
+          width="2688"
+          height="1512"
+          fetchpriority="high"
+        >
+        <div class="hero-overlay" aria-hidden="true"></div>
       </div>
-      <div class="container">
-        <div class="hero-layout">
-          <div class="hero-content">
-            <div class="badge hero-anim">
-              <span class="badge-dot" aria-hidden="true"></span>
-              <span>Open 24/7</span>
-            </div>
-            <h1 class="hero-anim hero-anim--delay-1">German car care in Lahore, open 24/7.</h1>
-            <p class="hero-intro hero-anim hero-anim--delay-2">We help Lahore car owners get workshop support for all cars, especially German, through a direct WhatsApp chat or call, 24/7.</p>
-            <div class="hero-actions hero-anim hero-anim--delay-3">
-              <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
-                <span>WhatsApp your car problem</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-              <a class="btn btn--outline-light" href="tel:+923127198024">Call 0312-7198024</a>
-            </div>
-            <div class="hero-meta hero-anim hero-anim--delay-3">
-              <span>Lahore, Pakistan</span>
-              <span>All cars, especially German</span>
-              <span>Demo concept</span>
-            </div>
-          </div>
 
-          <div class="hero-media hero-anim hero-anim--delay-2">
-            <img
-              src="hero.jpeg"
-              alt="Technician using a tablet to inspect the open engine bay of a dark grey BMW sedan in a dimly lit workshop for German car care"
-              width="2688"
-              height="1512"
-              fetchpriority="high"
-            >
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open 24/7 &middot; Lahore</span>
+          </div>
+          <h1>German car care in Lahore, open 24/7.</h1>
+          <p class="hero-intro">Direct workshop support for all cars, with a dedicated focus on German marques. Book an inspection or discuss an issue anytime by WhatsApp or phone.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.92 9.92 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.96-.2-.31a8.18 8.18 0 1 1 6.9 3.79Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.68 6.68 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.65 4.2 3.72 1.56.67 2.17.73 2.95.61.48-.07 1.46-.6 1.67-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/>
+              </svg>
+              <span>Book on WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn--ghost" href="tel:+923127198024">Call 0312-7198024</a>
+          </div>
+          <div class="hero-meta">
+            <span>Lahore, Pakistan</span>
+            <span>All cars, especially German</span>
+            <span>Demo concept</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--light" id="picker" aria-labelledby="picker-heading">
+    <!-- 2. Car-and-Service Picker -->
+    <section class="section picker-section" id="picker" aria-labelledby="picker-heading">
       <div class="container">
         <div class="reveal-target">
-          <span class="kicker">Quick picker</span>
-          <h2 class="section-title" id="picker-heading">Select your car and service</h2>
-          <p class="section-lead">Choose your car make and the support you need to open WhatsApp with your message ready.</p>
+          <span class="eyebrow">Quick booking</span>
+          <h2 class="section-title" id="picker-heading">Build your WhatsApp message</h2>
+          <p class="section-lead">Select your car make and service below to open WhatsApp with your message ready to send.</p>
         </div>
 
-        <form class="picker-shell reveal-target" id="quick-picker" action="https://wa.me/923127198024" method="get" target="_blank">
+        <form class="glass-card picker-shell reveal-target" id="quick-picker" action="https://wa.me/923127198024" method="get" target="_blank">
           <div class="picker-grid">
             <fieldset>
-              <legend class="picker-legend">1. Car make</legend>
+              <legend class="picker-legend">1. Select your car</legend>
               <div class="choice-grid">
                 <label class="choice">
                   <input class="choice-input" type="radio" name="make" value="BMW" checked>
@@ -1338,6 +1730,10 @@
                   <span class="choice-label">Volkswagen</span>
                 </label>
                 <label class="choice">
+                  <input class="choice-input" type="radio" name="make" value="Porsche">
+                  <span class="choice-label">Porsche</span>
+                </label>
+                <label class="choice">
                   <input class="choice-input" type="radio" name="make" value="Other">
                   <span class="choice-label">Other</span>
                 </label>
@@ -1345,19 +1741,31 @@
             </fieldset>
 
             <fieldset>
-              <legend class="picker-legend">2. Service</legend>
+              <legend class="picker-legend">2. Select a service</legend>
               <div class="choice-grid choice-grid--services">
                 <label class="choice">
-                  <input class="choice-input" type="radio" name="service" value="Inspection and diagnostics" checked>
-                  <span class="choice-label">Inspection and diagnostics</span>
+                  <input class="choice-input" type="radio" name="service" value="Inspection & diagnostics" checked>
+                  <span class="choice-label">Inspection &amp; diagnostics</span>
                 </label>
                 <label class="choice">
-                  <input class="choice-input" type="radio" name="service" value="Mechanical and electrical repair">
-                  <span class="choice-label">Mechanical and electrical repair</span>
+                  <input class="choice-input" type="radio" name="service" value="Engine & mechanical repair">
+                  <span class="choice-label">Engine &amp; mechanical repair</span>
                 </label>
                 <label class="choice">
-                  <input class="choice-input" type="radio" name="service" value="Maintenance and servicing">
-                  <span class="choice-label">Maintenance and servicing</span>
+                  <input class="choice-input" type="radio" name="service" value="Brakes & suspension">
+                  <span class="choice-label">Brakes &amp; suspension</span>
+                </label>
+                <label class="choice">
+                  <input class="choice-input" type="radio" name="service" value="Detailing & paint care">
+                  <span class="choice-label">Detailing &amp; paint care</span>
+                </label>
+                <label class="choice">
+                  <input class="choice-input" type="radio" name="service" value="Interior & electrical">
+                  <span class="choice-label">Interior &amp; electrical</span>
+                </label>
+                <label class="choice">
+                  <input class="choice-input" type="radio" name="service" value="Routine maintenance & servicing">
+                  <span class="choice-label">Maintenance &amp; servicing</span>
                 </label>
               </div>
             </fieldset>
@@ -1365,17 +1773,17 @@
 
           <div class="picker-footer">
             <div class="picker-preview" aria-live="polite">
-              <span class="picker-preview-label">WhatsApp message</span>
-              <p class="picker-preview-text" id="picker-preview-text">Hello LOUIS MOTOR WORKS, I need help with my BMW in Lahore. Service: Inspection and diagnostics.</p>
+              <span class="picker-preview-label">Ready WhatsApp message</span>
+              <p class="picker-preview-text" id="picker-preview-text">Hello LOUIS MOTOR WORKS, I need help with my BMW in Lahore. Service: Inspection &amp; diagnostics.</p>
             </div>
             <a
               class="btn btn--primary picker-action"
               id="picker-whatsapp-link"
-              href="https://wa.me/923127198024?text=Hello%20LOUIS%20MOTOR%20WORKS%2C%20I%20need%20help%20with%20my%20BMW%20in%20Lahore.%20Service%3A%20Inspection%20and%20diagnostics."
+              href="https://wa.me/923127198024?text=Hello%20LOUIS%20MOTOR%20WORKS%2C%20I%20need%20help%20with%20my%20BMW%20in%20Lahore.%20Service%3A%20Inspection%20%26%20diagnostics."
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>WhatsApp your car problem</span>
+              <span>Send on WhatsApp</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -1383,73 +1791,222 @@
       </div>
     </section>
 
-    <section class="section section--light section-divider" id="services" aria-labelledby="services-heading">
+    <!-- 3. Services Grid (5 blended background-image cards) -->
+    <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="reveal-target">
-          <span class="kicker">Services</span>
-          <h2 class="section-title" id="services-heading">Focused workshop support</h2>
-        </div>
-
-        <div class="services-media reveal-target">
-          <img
-            src="service.jpeg"
-            alt="Gloved technician holding a diagnostic tablet showing live waveforms connected to an Audi engine bay for German car care"
-            width="2688"
-            height="1512"
-            loading="lazy"
-            decoding="async"
-          >
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title" id="services-heading">Precision workshop support</h2>
+          <p class="section-lead">Clear diagnostics, mechanical work, brakes, detailing, and interior electrical support for German cars and all other makes in Lahore.</p>
         </div>
 
         <div class="services-grid">
-          <article class="service-card reveal-target">
-            <div class="service-glyph" aria-hidden="true">
-              <span class="glyph-diagnostics"></span>
+          <article class="service-card service-card--wide reveal-target">
+            <div class="service-card__media bg-layer">
+              <img
+                src="service.jpeg"
+                alt="Gloved technician holding a diagnostic tablet showing live waveforms connected to an Audi engine bay"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="service-card__overlay" aria-hidden="true"></div>
             </div>
-            <span class="service-index">01</span>
-            <h3>Inspection and diagnostics</h3>
-            <p>Clear inspection and diagnostics help identify what your car needs before you agree on the next step. Share your car model and symptoms on WhatsApp or by phone for support on German cars and all other makes.</p>
+            <div class="service-card__content">
+              <div class="service-card__top">
+                <span class="service-index">01</span>
+                <span class="service-tag">Diagnostics</span>
+              </div>
+              <h3>Inspection &amp; Diagnostics</h3>
+              <p>Computerized checks and fault scanning to pinpoint what your car needs before you agree on any next step.</p>
+              <a class="service-card__link" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection" target="_blank" rel="noopener noreferrer">
+                <span>Ask on WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </article>
 
-          <article class="service-card reveal-target">
-            <div class="service-glyph" aria-hidden="true">
-              <span class="glyph-repair"></span>
+          <article class="service-card service-card--wide reveal-target">
+            <div class="service-card__media bg-layer">
+              <img
+                src="engine.jpeg"
+                alt="Technician using a flashlight to inspect a dark BMW engine bay inside the workshop"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="service-card__overlay" aria-hidden="true"></div>
             </div>
-            <span class="service-index">02</span>
-            <h3>Mechanical and electrical repair</h3>
-            <p>We handle mechanical and electrical repair across engine, brakes, suspension, and electrical faults. Whether you drive a German car or another make, contact the workshop directly to talk through the issue.</p>
+            <div class="service-card__content">
+              <div class="service-card__top">
+                <span class="service-index">02</span>
+                <span class="service-tag">Powertrain</span>
+              </div>
+              <h3>Engine &amp; Mechanical Repair</h3>
+              <p>Engine bay troubleshooting, oil and cooling care, and routine mechanical maintenance for German cars and everyday vehicles.</p>
+              <a class="service-card__link" href="https://wa.me/923127198024?text=Hi%2C%20I%20need%20help%20with%20engine%20or%20mechanical%20repair" target="_blank" rel="noopener noreferrer">
+                <span>Ask on WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </article>
 
-          <article class="service-card reveal-target">
-            <div class="service-glyph" aria-hidden="true">
-              <span class="glyph-maintenance">
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
+          <article class="service-card service-card--third reveal-target">
+            <div class="service-card__media bg-layer">
+              <img
+                src="brakes.jpeg"
+                alt="Gloved technician inspecting a drilled brake rotor and blue brake caliper on a lifted vehicle"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="service-card__overlay" aria-hidden="true"></div>
             </div>
-            <span class="service-index">03</span>
-            <h3>Maintenance and servicing</h3>
-            <p>Maintenance and servicing cover oil change, filters, and routine care for all cars, especially German. Message on WhatsApp or call 24/7 to discuss the routine care your car requires in Lahore.</p>
+            <div class="service-card__content">
+              <div class="service-card__top">
+                <span class="service-index">03</span>
+                <span class="service-tag">Chassis</span>
+              </div>
+              <h3>Brakes &amp; Suspension</h3>
+              <p>Pads, rotors, calipers, and suspension inspection to keep steering and stopping calm and predictable.</p>
+              <a class="service-card__link" href="https://wa.me/923127198024?text=Hi%2C%20I%20need%20help%20with%20brakes%20or%20suspension" target="_blank" rel="noopener noreferrer">
+                <span>Ask on WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card service-card--third reveal-target">
+            <div class="service-card__media bg-layer">
+              <img
+                src="detailing.jpeg"
+                alt="Technician machine-polishing the glossy black hood of a car under blue workshop lighting"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="service-card__overlay" aria-hidden="true"></div>
+            </div>
+            <div class="service-card__content">
+              <div class="service-card__top">
+                <span class="service-index">04</span>
+                <span class="service-tag">Finish</span>
+              </div>
+              <h3>Detailing &amp; Paint Care</h3>
+              <p>Careful machine polishing and exterior surface prep designed to bring back depth and clean reflections.</p>
+              <a class="service-card__link" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20ask%20about%20detailing%20and%20paint%20care" target="_blank" rel="noopener noreferrer">
+                <span>Ask on WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card service-card--third reveal-target">
+            <div class="service-card__media bg-layer">
+              <img
+                src="interior.jpeg"
+                alt="Modern Audi interior cabin featuring blue ambient LED lighting, dual displays, and dark leather seating"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="service-card__overlay" aria-hidden="true"></div>
+            </div>
+            <div class="service-card__content">
+              <div class="service-card__top">
+                <span class="service-index">05</span>
+                <span class="service-tag">Cabin</span>
+              </div>
+              <h3>Interior &amp; Electrical</h3>
+              <p>Cabin care alongside electronics, dashboard warning lights, modules, and sensor troubleshooting.</p>
+              <a class="service-card__link" href="https://wa.me/923127198024?text=Hi%2C%20I%20need%20help%20with%20interior%20or%20electrical%20work" target="_blank" rel="noopener noreferrer">
+                <span>Ask on WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--light section-divider" id="about" aria-labelledby="about-heading">
+    <!-- 4. Open 24/7 Night Section -->
+    <section class="night-section" id="open-24-7" aria-labelledby="night-heading">
+      <div class="night-edge" aria-hidden="true"></div>
+      <div class="night-stage">
+        <div class="night-bg bg-layer">
+          <img
+            src="night.jpeg"
+            alt="Wet workshop forecourt at night with glowing electric-blue entrance frame and a grey BMW sedan parked with headlights on"
+            width="2688"
+            height="1512"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="night-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="container night-content">
+          <div class="night-panel reveal-target">
+            <span class="eyebrow">Open 24/7</span>
+            <h2 class="section-title" id="night-heading">Car trouble doesn't wait for morning.</h2>
+            <p class="section-lead">Unlike daytime-only workshops, LOUIS MOTOR WORKS is structured for 24/7 contact in Lahore — message on WhatsApp or call directly whenever an issue shows up.</p>
+            <ul class="night-list">
+              <li>Day or night WhatsApp chat for quick questions and booking</li>
+              <li>Direct phone access on 0312-7198024 with no call-center loop</li>
+              <li>All makes welcome, with primary focus on German vehicles</li>
+            </ul>
+            <div class="night-actions">
+              <a class="btn btn--primary" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection" target="_blank" rel="noopener noreferrer">
+                <span>Book on WhatsApp</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn--ghost" href="tel:+923127198024">Call 0312-7198024</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="night-edge" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5. About / Why Us -->
+    <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-layout">
           <div class="reveal-target">
-            <span class="kicker">About</span>
-            <h2 class="section-title" id="about-heading">Direct care for Lahore car owners</h2>
+            <span class="eyebrow">About &amp; Why Us</span>
+            <h2 class="section-title" id="about-heading">Built for direct, calm car care</h2>
             <div class="about-copy">
-              <p>LOUIS MOTOR WORKS is a demo concept car motor workshop in Lahore, Pakistan. All cars are welcome, with a focus on German cars.</p>
-              <p>We are open 24/7 so Lahore car owners can reach the workshop directly through a WhatsApp chat or a phone call on 0312-7198024.</p>
+              <p>LOUIS MOTOR WORKS is a demo concept car workshop in Lahore, Pakistan. Every vehicle is welcome, with a focused interest in German engineering such as BMW, Mercedes-Benz, Audi, Volkswagen, and Porsche.</p>
+              <p>Instead of noisy promises or hidden forms, the concept keeps communication straightforward: start a direct WhatsApp conversation or phone call, explain the symptom, and discuss the next step.</p>
+            </div>
+
+            <div class="why-grid">
+              <div class="why-card">
+                <h3>German-car focus</h3>
+                <p>Structured around German makes while staying open to everyday cars across Lahore.</p>
+              </div>
+              <div class="why-card">
+                <h3>Round-the-clock reach</h3>
+                <p>Designed around 24/7 WhatsApp and phone availability for late-night and early-morning issues.</p>
+              </div>
+              <div class="why-card">
+                <h3>Inspection first</h3>
+                <p>Start with diagnostics and a clear conversation before deciding on any repair step.</p>
+              </div>
+              <div class="why-card">
+                <h3>Zero inflated claims</h3>
+                <p>This demo concept avoids fake ratings, invented prices, or fabricated turnaround guarantees.</p>
+              </div>
             </div>
           </div>
 
-          <div class="about-side">
-            <div class="about-media reveal-target">
+          <div class="about-visuals reveal-target">
+            <div class="blended-frame bg-layer">
               <img
                 src="about.jpeg"
                 alt="Two technicians inspecting the undercarriage and front brake area of a car raised on a workshop lift"
@@ -1459,116 +2016,226 @@
                 decoding="async"
               >
             </div>
+            <p class="blended-caption">Undercarriage &amp; mechanical inspection concept</p>
 
-            <div class="facts-panel reveal-target" aria-label="Workshop summary">
-              <div class="fact-row">
-                <span class="fact-term">Workshop</span>
-                <span class="fact-value">LOUIS MOTOR WORKS</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-term">City</span>
-                <span class="fact-value">Lahore, Pakistan</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-term">Cars we serve</span>
-                <span class="fact-value">All cars, especially German</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-term">Opening hours</span>
-                <span class="fact-value">24/7</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-term">Status</span>
-                <span class="fact-value">Demo concept</span>
-              </div>
+            <div class="blended-frame blended-frame--tools bg-layer">
+              <img
+                src="tools.jpeg"
+                alt="Wall of organized chrome wrenches, sockets, ratchets, and screwdrivers illuminated by electric blue LED strips"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
+            <p class="blended-caption">Organized tooling bay concept</p>
+          </div>
+        </div>
+
+        <div class="facts-strip reveal-target" aria-label="Workshop overview">
+          <div class="fact-pill">
+            <span class="fact-label">City</span>
+            <span class="fact-value">Lahore, Pakistan</span>
+          </div>
+          <div class="fact-pill">
+            <span class="fact-label">Focus</span>
+            <span class="fact-value">All cars, especially German</span>
+          </div>
+          <div class="fact-pill">
+            <span class="fact-label">Availability</span>
+            <span class="fact-value">Open 24/7</span>
+          </div>
+          <div class="fact-pill">
+            <span class="fact-label">Status</span>
+            <span class="fact-value">Demo concept</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--light section-divider" id="how-it-works" aria-labelledby="how-heading">
+    <!-- 6. How It Works (3 steps) -->
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
       <div class="container">
         <div class="reveal-target">
-          <span class="kicker">Process</span>
-          <h2 class="section-title" id="how-heading">How it works</h2>
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title" id="how-heading">Three simple steps</h2>
+          <p class="section-lead">No long booking portals. Go from warning light or service question to a direct workshop chat in seconds.</p>
         </div>
 
         <div class="steps-grid">
-          <div class="step-item reveal-target">
+          <article class="glass-card step-card reveal-target">
             <span class="step-num">01</span>
-            <h3>Send your car model and problem</h3>
-            <p>Start a WhatsApp chat or call 0312-7198024 with your car model and what issue you are noticing.</p>
-          </div>
+            <h3>Send your car &amp; issue</h3>
+            <p>Use the quick picker above or tap Book on WhatsApp to share your car make, model, and what you are noticing.</p>
+          </article>
 
-          <div class="step-item reveal-target">
+          <article class="glass-card step-card reveal-target">
             <span class="step-num">02</span>
-            <h3>Discuss it with the workshop</h3>
-            <p>Talk through your car's needs directly with the workshop at any hour, 24/7.</p>
-          </div>
+            <h3>Talk it through 24/7</h3>
+            <p>Discuss symptoms, inspection options, or routine care directly with the workshop by WhatsApp chat or phone call.</p>
+          </article>
 
-          <div class="step-item reveal-target">
+          <article class="glass-card step-card reveal-target">
             <span class="step-num">03</span>
             <h3>Agree on the next step</h3>
-            <p>Decide together on the right inspection, repair, or servicing step for your car.</p>
+            <p>Decide together on the inspection, mechanical repair, brake work, detailing, or electrical check that makes sense.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ (4 honest questions) -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="reveal-target">
+            <span class="eyebrow">FAQ</span>
+            <h2 class="section-title" id="faq-heading">Honest answers before you message</h2>
+            <p class="section-lead">Straightforward details about how this Lahore demo concept workshop page works.</p>
+          </div>
+
+          <div class="faq-list reveal-target">
+            <details class="faq-item" open>
+              <summary>
+                <span>Is LOUIS MOTOR WORKS really open 24/7?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">Yes — the concept is designed around 24/7 availability in Lahore so car owners can reach out on WhatsApp or call 0312-7198024 at any hour.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Do you only work on German cars?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">No. German cars such as BMW, Mercedes-Benz, Audi, Volkswagen, and Porsche are the primary focus, while all other car makes are welcome as well.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>How do I book an inspection or ask about a problem?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">Tap any Book on WhatsApp button to open a chat with a ready message, use the car-and-service picker to tailor it, or call 0312-7198024 directly.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Why are there no prices, ratings, or customer reviews listed?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">This website is a demo concept, so no fabricated prices, star ratings, customer numbers, or reviews are shown. Actual estimates would only follow inspecting the vehicle.</div>
+            </details>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--dark contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-visual" aria-hidden="true"></div>
+    <!-- 8. Contact -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="contact-layout">
-          <div class="reveal-target">
-            <span class="kicker">Contact</span>
-            <h2 class="section-title" id="contact-heading">Reach the workshop 24/7</h2>
-            <a class="contact-phone-link" href="tel:+923127198024">0312-7198024</a>
-            <div class="contact-details">
-              <div>
-                <span class="contact-detail-label">Hours</span>
-                <span class="contact-detail-value">Open 24/7</span>
-              </div>
-              <div>
-                <span class="contact-detail-label">Location</span>
-                <span class="contact-detail-value">Lahore, Pakistan</span>
+        <div class="contact-card reveal-target">
+          <div class="contact-layout">
+            <div>
+              <span class="eyebrow">Contact</span>
+              <h2 class="section-title" id="contact-heading">Ready when your car needs attention</h2>
+              <a class="contact-phone" href="tel:+923127198024">0312-7198024</a>
+              <div class="contact-details">
+                <div>
+                  <span class="contact-detail-label">Hours</span>
+                  <span class="contact-detail-value">Open 24/7</span>
+                </div>
+                <div>
+                  <span class="contact-detail-label">Location</span>
+                  <span class="contact-detail-value">Lahore, Pakistan</span>
+                </div>
+                <div>
+                  <span class="contact-detail-label">Focus</span>
+                  <span class="contact-detail-value">German &amp; all makes</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="contact-actions reveal-target">
-            <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp your car problem</span>
-              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            <a class="btn btn--outline-light" href="tel:+923127198024">Call 0312-7198024</a>
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.92 9.92 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.96-.2-.31a8.18 8.18 0 1 1 6.9 3.79Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.68 6.68 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.65 4.2 3.72 1.56.67 2.17.73 2.95.61.48-.07 1.46-.6 1.67-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/>
+                </svg>
+                <span>Book on WhatsApp</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn--ghost" href="tel:+923127198024">Call 0312-7198024</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- 9. Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-name">LOUIS MOTOR WORKS</span>
-      <span class="footer-status">Demo concept</span>
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>LOUIS MOTOR WORKS</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#picker">Quick booking</a>
+          <a href="#services">Services</a>
+          <a href="#open-24-7">Open 24/7</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <p class="footer-disclaimer">Demo concept page for LOUIS MOTOR WORKS (Lahore, Pakistan). All cars welcome, German car focus, open 24/7. No invented reviews, prices, customer numbers, or service results are represented here.</p>
     </div>
   </footer>
 
-  <div class="mobile-bar" role="region" aria-label="Quick contact actions">
-    <a class="btn btn--primary" href="https://wa.me/923127198024" target="_blank" rel="noopener noreferrer">
-      <span>WhatsApp your car problem</span>
-      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
+  <!-- Floating WhatsApp button -->
+  <a
+    class="fab-whatsapp"
+    href="https://wa.me/923127198024?text=Hi%2C%20I%20want%20to%20book%20a%20car%20inspection"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Book on WhatsApp with LOUIS MOTOR WORKS"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.92 9.92 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.96-.2-.31a8.18 8.18 0 1 1 6.9 3.79Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.68 6.68 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.65 4.2 3.72 1.56.67 2.17.73 2.95.61.48-.07 1.46-.6 1.67-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
 
   <script>
     (function () {
       var WA_BASE = "https://wa.me/923127198024";
+      var progressBar = document.getElementById("scroll-progress-bar");
       var form = document.getElementById("quick-picker");
       var preview = document.getElementById("picker-preview-text");
       var waLink = document.getElementById("picker-whatsapp-link");
 
+      // Scroll progress bar
+      var ticking = false;
+      function updateProgress() {
+        ticking = false;
+        if (!progressBar) return;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateProgress, { passive: true });
+      updateProgress();
+
+      // Car & service WhatsApp message builder
       function getSelectedValue(name, fallback) {
         if (!form) return fallback;
         var checked = form.querySelector('input[name="' + name + '"]:checked');
@@ -1577,7 +2244,7 @@
 
       function updatePicker() {
         var make = getSelectedValue("make", "BMW");
-        var service = getSelectedValue("service", "Inspection and diagnostics");
+        var service = getSelectedValue("service", "Inspection & diagnostics");
         var message = "Hello LOUIS MOTOR WORKS, I need help with my " + make + " in Lahore. Service: " + service + ".";
         if (preview) {
           preview.textContent = message;
@@ -1599,6 +2266,7 @@
         updatePicker();
       }
 
+      // Smooth scroll-reveal animations (respects prefers-reduced-motion)
       var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var targets = document.querySelectorAll(".reveal-target");
 
@@ -1611,13 +2279,13 @@
             }
           });
         }, {
-          threshold: 0.12,
+          threshold: 0.1,
           rootMargin: "0px 0px -40px 0px"
         });
 
         targets.forEach(function (el) {
           var rect = el.getBoundingClientRect();
-          if (rect.top > window.innerHeight * 0.92) {
+          if (rect.top > window.innerHeight * 0.94) {
             el.classList.add("reveal");
             observer.observe(el);
           }
